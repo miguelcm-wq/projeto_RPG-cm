@@ -1,6 +1,7 @@
 from util import limpa_tela
 from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem
 from oponente import goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin
+from audio import tocar_som
 
 def batalha_goblin_nv1(personagem_ficha):
     limpa_tela()
@@ -122,6 +123,7 @@ def batalha_goblin_nv1(personagem_ficha):
             print('!VOCÊ VENCEU!'.center(30))
             print(f'!Você ganhou {goblin_ficha["recompensa"]} moedas!'.center(30))
             print('=' * 30)
+            tocar_som("Efeito Sonoro - Vencer Batalha.mp3", esperar=True)
             personagem_ficha["moedas"] += goblin_ficha["recompensa"]
             personagem_ficha["vida_atual"] = personagem_ficha["vida_max"]
             goblin_ficha["vida_atual"] = goblin_ficha["vida_max"]
