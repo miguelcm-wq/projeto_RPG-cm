@@ -1,5 +1,5 @@
 import time
-
+from util import limpa_tela
 from audio import parar_musica, tocar_musica
 from mapa import IMAGEM_CASTELO_CONGELADO, MAPA_FROSTHELL, mostrar_mapa
 
@@ -12,7 +12,10 @@ def explorar_frosthell(nome):
     )
 
     while True:
-        print("\nFrostHell")
+        limpa_tela()
+        print('=' * 30)
+        print('FROSTHELL'.center(30))
+        print('=' * 30)
         print("[0] Voltar para a Floresta Sombria")
         print("[1] Castelo Congelado")
         print("[2] Taverna dos Esqueletos")
@@ -53,11 +56,17 @@ esperando por você.
             )
             tocar_musica("Background Sound - FrostHell.mp3")
         elif escolha == "2":
+            limpa_tela()
             print("\nTaverna dos Esqueletos")
+            input("\nCONTINUAR?")
         elif escolha == "3":
+            limpa_tela()
             print("\nEsconderijo de Gelo")
+            input("\nCONTINUAR?")
         elif escolha == "4":
+            limpa_tela()
             print("\nPoço dos Mortos")
+            input("\nCONTINUAR?")
         elif escolha == "m":
             mostrar_mapa(MAPA_FROSTHELL, "Mapa de FrostHell")
         elif escolha == "s":

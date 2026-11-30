@@ -47,6 +47,7 @@ def batalha_goblin_nv1(personagem_ficha):
             print('\n=== ESCOLHA AÇÃO ===')
             print('[1] Atacar')
             print('[2] Curar')
+            print('[3] Sair')
             menu_personagem = int(input('Digite: '))
 
             if (menu_personagem == 1):
@@ -103,12 +104,24 @@ def batalha_goblin_nv1(personagem_ficha):
                             print('\nAlgo deu errado!')
                             print('Tente novamente')
 
+            elif(menu_personagem == 3):
+                terminar_combate = True
+                break
+
             else:
                 print('\nAlgo deu errado!')
                 print('Tente novamente') 
 
             if (goblin_ficha["vida_atual"] <= 0):
                 terminar_combate = True
+                limpa_tela()
+                print('=' * 30)
+                print('!VOCÊ VENCEU!'.center(30))
+                print(f'!Você ganhou {goblin_ficha["recompensa_moeda"]} moedas!'.center(30))
+                print('=' * 30)
+                personagem_ficha["moedas"] += goblin_ficha["recompensa_moeda"]
+                tocar_som("Efeito Sonoro - Vencer Batalha.mp3", esperar=True)
+                input('\nCONTINUAR?')
             else:
                 pass
 
@@ -118,16 +131,8 @@ def batalha_goblin_nv1(personagem_ficha):
                 pass
 
         if (terminar_combate == True):
-            limpa_tela()
-            print('=' * 30)
-            print('!VOCÊ VENCEU!'.center(30))
-            print(f'!Você ganhou {goblin_ficha["recompensa"]} moedas!'.center(30))
-            print('=' * 30)
-            tocar_som("Efeito Sonoro - Vencer Batalha.mp3", esperar=True)
-            personagem_ficha["moedas"] += goblin_ficha["recompensa"]
             personagem_ficha["vida_atual"] = personagem_ficha["vida_max"]
             goblin_ficha["vida_atual"] = goblin_ficha["vida_max"]
-            input('\nCONTINUAR?')
             break
         else:
             pass

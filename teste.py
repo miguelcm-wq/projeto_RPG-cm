@@ -1,3 +1,6 @@
-from batalha import guerreiro_nv1
+from batalha import batalha_goblin_nv1
+from personagem import personagem_ficha
+from guerreiro import guerreiro_ficha
+personagem_ficha = guerreiro_ficha
 
-guerreiro_nv1()
+batalha_goblin_nv1(personagem_ficha)
