@@ -118,8 +118,10 @@ def batalha_goblin_nv1(personagem_ficha):
                 print('=' * 30)
                 print('!VOCÊ VENCEU!'.center(30))
                 print(f'!Você ganhou {goblin_ficha["recompensa_moeda"]} moedas!'.center(30))
+                print(f'!Você ganhou {goblin_ficha["recompensa_xp"]} xp!'.center(30))
                 print('=' * 30)
                 personagem_ficha["moedas"] += goblin_ficha["recompensa_moeda"]
+                personagem_ficha["xp"] += goblin_ficha["recompensa_xp"]
                 tocar_som("Efeito Sonoro - Vencer Batalha.mp3", esperar=True)
                 input('\nCONTINUAR?')
             else:
@@ -131,8 +133,6 @@ def batalha_goblin_nv1(personagem_ficha):
                 pass
 
         if (terminar_combate == True):
-            personagem_ficha["vida_atual"] = personagem_ficha["vida_max"]
-            goblin_ficha["vida_atual"] = goblin_ficha["vida_max"]
             break
         else:
             pass

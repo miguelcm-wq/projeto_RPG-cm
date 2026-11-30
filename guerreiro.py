@@ -7,7 +7,8 @@ guerreiro_ficha = {
 "esquiva": 10,
 "dano": 15,
 "pocao_cura": 0,
-"moedas": 0
+"moedas": 0,
+"xp": 0
 }
 
 
