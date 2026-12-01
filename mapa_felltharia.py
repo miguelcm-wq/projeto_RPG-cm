@@ -1,11 +1,11 @@
 import time
-from util import limpa_tela
+from util import limpa_tela, mostrar_texto_devagar
 from audio import parar_musica, tocar_musica
 from mapa import MAPA_CIDADE, MAPA_FLORESTA, mostrar_mapa
 from mapa_floresta_sombria import explorar_floresta
 
 
-def explorar_felltharia(nome):
+def explorar_felltharia(nome, classe):
     if input("Deseja ver o mapa de Felltharia? (s/n): ").lower() == "s":
         mostrar_mapa(
             MAPA_CIDADE,
@@ -38,10 +38,7 @@ Você, {nome}, finalmente tem um objetivo verdadeiro.
 Depois de ir à Guilda, finalmente tem uma missão. É a mais difícil, mas nada te impede de fazer isso - de matar o Rei Caveira.
 Você segue o caminho, e entra na Floresta Sombria..
 """
-            for letra in texto:
-                print(letra, end="", flush=True)
-                time.sleep(0.05)
-            print()
+            mostrar_texto_devagar(texto)
             time.sleep(1)
             mostrar_mapa(
                 MAPA_FLORESTA,
@@ -52,38 +49,67 @@ Você segue o caminho, e entra na Floresta Sombria..
                 parar_musica()
                 break
             tocar_musica("Background Sound - Felltharia.mp3")
+
         elif escolha == "1":
             limpa_tela()
-            print("\nCastelo: A fortaleza principal, cercada pelo fosso de água.")
+            if classe == "Guerreiro":
+                texto = f"""{nome}, você anda pelo corredor principal do castelo. Os guardas do rei se curvam enquanto você passa pelo lugar.
+Os guardas abrem a porta do rei, e você entra na sala dele:
+— Ó guerreiro, matastes aquele vírus? Aquele que busca acabar com meu reinado?
+— Ainda não, meu rei. Estou na busca!
+— O que fazes aqui? Meu reinado está nas suas mãos! Mexa-se, guerreiro!
+Com o comando do rei, os guardas te agarram e te levam para fora do castelo."""
+                
+            elif classe in ("Arqueiro", "Mago"):
+                texto = f"""{nome}, você tenta entrar no castelo. Mas os guardas fecham o seu caminho:
+— O rei não fará o diálogo com o povo hoje, ele está muito ocupado tentando parar a ameaça do Rei Caveira Gélida. Volte outro dia."""
+          
+            elif classe == "Assassino":
+                texto = f"""{nome}, você sabe que não deveria estar aí. Tem um contrato de sigilo com o rei, e tem um trabalho para fazer. Você está na frente do castelo, e ao olhar para cima vê o rei, te encarando. Ele sabe que você está aí.
+Você sente uma sensação ruim. Por que quebrar o contrato, já que você será recompensado por isso?
+{nome}, você decide sair desse lugar, antes que algo pior aconteça."""
+           
+            else:
+                raise ValueError(f"Classe inválida: {classe}")
+
+            mostrar_texto_devagar(texto)
             input("\nCONTINUAR?")
+
         elif escolha == "2":
             limpa_tela()
             print("\nCasa Comum: A residência maior no bairro civil.")
             input("\nCONTINUAR?")
+
         elif escolha == "3":
             limpa_tela()
             print("\nHotel: O prédio grande de dois andares no centro da cidade.")
             input("\nCONTINUAR?")
+
         elif escolha == "4":
             limpa_tela()
             print("\nTorre do Mago: A torre alta com runas brilhantes.")
             input("\nCONTINUAR?")
+
         elif escolha == "5":
             limpa_tela()
             print("\nLoja: O comércio com toldos listrados.")
             input("\nCONTINUAR?")
+
         elif escolha == "6":
             limpa_tela()
             print("\nGuilda: O pátio fortificado com área de treino.")
             input("\nCONTINUAR?")
+
         elif escolha == "m":
             mostrar_mapa(
                 MAPA_CIDADE,
                 "Mapa de Felltharia",
                 "Background Sound - Felltharia.mp3"
             )
+
         elif escolha == "s":
             parar_musica()
             break
+        
         else:
             print("Opção inválida.")

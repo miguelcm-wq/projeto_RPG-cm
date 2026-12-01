@@ -1,5 +1,4 @@
-from util import limpa_tela
-import time
+from util import limpa_tela, mostrar_texto_devagar
 from personagem import personagem_ficha
 from guerreiro import guerreiro_ficha, mostrar_guerreiro
 from arqueiro import arqueiro_ficha, mostrar_arqueiro
@@ -54,20 +53,17 @@ O Rei convoca você para investigar essa ameaça e enfrentar o Rei Caveira antes
     else:
         raise ValueError("Classe inválida.")
 
-    for letra in texto:
-        print(letra, end="", flush=True)
-        time.sleep(0.05)
-    print()
+    mostrar_texto_devagar(texto)
 
     input("\nCONTINUAR?")
-    explorar_felltharia(nome)
+    explorar_felltharia(nome, classe)
 
 
 while(True):
     terminar_jogo = False
     limpa_tela()
     print('=' * 30)
-    print('JOGO RPG'.center(30))
+    print('SPECTRUM GELIDUM RPG'.center(30))
     print('=' * 30)
     print('\n=== ESCOLHA SEU PERSONAGEM ===')
     print('\n[1] Guerreiro')
@@ -132,6 +128,7 @@ while(True):
 
         if(terminar_jogo == True):
             break
+        
         else:
             pass
 

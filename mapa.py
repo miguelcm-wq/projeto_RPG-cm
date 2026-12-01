@@ -41,4 +41,5 @@ if __name__ == "__main__":
     from mapa_felltharia import explorar_felltharia
 
     nome = input("Qual é o nome do personagem? ")
-    explorar_felltharia(nome)
+    classe = input("Qual é a classe do personagem? ")
+    explorar_felltharia(nome, classe)

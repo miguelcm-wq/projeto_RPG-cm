@@ -8,7 +8,7 @@ def explorar_floresta(nome):
     while True:
         limpa_tela()
         print('=' * 30)
-        print('FLORESTA'.center(30))
+        print('FLORESTA SOMBRIA'.center(30))
         print('=' * 30)
         print("[0] Voltar para Felltharia")
         print("[1] Torre de Vigia")

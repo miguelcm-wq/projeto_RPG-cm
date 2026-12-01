@@ -1,9 +1,10 @@
 from util import limpa_tela
 from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem
-from oponente import goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin
+from oponentes import goblin_ficha as criar_goblin_ficha
 from audio import tocar_som
 
 def batalha_goblin_nv1(personagem_ficha):
+    goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin = criar_goblin_ficha()
     limpa_tela()
     pocoes_usadas = 0
     mostrar_personagem(personagem_ficha)

@@ -1,5 +1,5 @@
 import time
-from util import limpa_tela
+from util import limpa_tela, mostrar_texto_devagar
 from audio import parar_musica, tocar_musica
 from mapa import IMAGEM_CASTELO_CONGELADO, MAPA_FROSTHELL, mostrar_mapa
 
@@ -38,15 +38,9 @@ vê parece mentira. O corredor está cercado por muitos guardas esqueletos, e l�
 está o que você buscava desde o começo: o Rei Caveira Gelado, sentado em seu trono,
 esperando por você.
 """
-            print("\nPressione Enter para pular ou digite L para ver a descrição.")
-            escolha = input("Escolha: ").lower()
-
-            if escolha == "l":
-                tocar_musica("Background Sound - Catelo Congelado.mp3")
-                for letra in texto:
-                    print(letra, end="", flush=True)
-                    time.sleep(0.08)
-                print()
+            tocar_musica("Background Sound - Catelo Congelado.mp3")
+            pulou_dialogo = mostrar_texto_devagar(texto, intervalo=0.08)
+            if not pulou_dialogo:
                 time.sleep(5)
 
             mostrar_mapa(
