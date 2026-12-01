@@ -1,3 +1,6 @@
+import random 
+from personagem import personagem_ficha
+
 def goblin_ficha():
     goblin_ficha = {
         "vida_max": 25,
@@ -30,3 +33,26 @@ def goblin_ficha():
         return dano_goblin
 
     return goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin
+
+def rei_caveira_gélido():
+    rei_caveira_gélido_ficha = {
+            "vida_max": 666,
+            "vida_atual": 666,
+            "ataque": 13,
+            "defesa": 15,
+            "esquiva": 15,
+            "dano": 35,
+            "recompensa_moeda": 150,
+            "recompensa_xp": 100
+        }
+
+    def ataques_rei_caveira_gélido():
+        def visao_do_desespero():
+            Visao_do_desespero = random.randint(1, 20)
+            print(f'\nO Rei Caveira Gélido usou Visão do Desespero! (Rolagem: {Visao_do_desespero})')
+
+            if Visao_do_desespero <= 10 or Visao_do_desespero <= personagem_ficha["esquiva"]:
+                print('\nVocê conseguiu esquivar do ataque!')
+                return 0
+
+            elif Visao_do_desespero 
