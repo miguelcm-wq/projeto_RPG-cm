@@ -1,7 +1,8 @@
 from util import limpa_tela
 from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem
-from oponentes import goblin_ficha as criar_goblin_ficha
+from oponentes import goblin_ficha as criar_goblin_ficha, rei_caveira_gélido_ficha 
 from audio import tocar_som
+import random
 
 def batalha_goblin_nv1(personagem_ficha):
     goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin = criar_goblin_ficha()
@@ -137,3 +138,85 @@ def batalha_goblin_nv1(personagem_ficha):
             break
         else:
             pass
+
+
+def batalha_rei_caveira_gelido(personagem_ficha, rei_caveira_gelido_ficha):
+    limpa_tela()
+    mostrar_personagem(personagem_ficha)
+    print('=== VS ===')
+    print('Rei Caveira Gélido'.center(20))
+    print(f'Vida: {rei_caveira_gelido_ficha["vida_atual"]}'.center(20))
+    input('\nCOMEÇAR BATALHA?')
+
+    while True:
+        limpa_tela()
+        print('Rei Caveira Gélido ataca:')
+        resultado_rei = random.randint(1, 20) + rei_caveira_gelido_ficha["ataque"]
+
+        if resultado_rei >= personagem_ficha["esquiva"]:
+            print('\nO Rei Caveira Gélido te acerta!')
+            dano_rei = rei_caveira_gelido_ficha["dano"] - personagem_ficha["defesa"]
+            personagem_ficha["vida_atual"] -= max(dano_rei, 0)
+        else:
+            print('\nO Rei Caveira Gélido erra!')
+
+        if personagem_ficha["vida_atual"] <= 0:
+            print('\nVocê morreu!')
+            personagem_ficha["vida_atual"] = personagem_ficha["vida_max"]
+            rei_caveira_gelido_ficha["vida_atual"] = rei_caveira_gelido_ficha["vida_max"]
+            input('\nRECOMEÇAR BATALHA?')
+            continue
+
+        print(f'\nSua vida: {personagem_ficha["vida_atual"]} / {personagem_ficha["vida_max"]}')
+        input('\nCONTINUAR?')
+
+        while True:
+            limpa_tela()
+            mostrar_personagem(personagem_ficha)
+            print('\n=== ESCOLHA AÇÃO ===')
+            print('[1] Atacar')
+            print('[2] Curar')
+            print('[3] Sair')
+            menu_personagem = int(input('Digite: '))
+
+            if menu_personagem == 1:
+                resultado_personagem = rolagem_ataque_personagem(personagem_ficha)
+                if resultado_personagem >= rei_caveira_gelido_ficha["esquiva"]:
+                    dano_personagem = (
+                        calcular_dano_personagem(personagem_ficha, resultado_personagem)
+                        - rei_caveira_gelido_ficha["defesa"]
+                    )
+                    rei_caveira_gelido_ficha["vida_atual"] -= max(dano_personagem, 0)
+                    print('\nVocê acerta o ataque!')
+                else:
+                    print('\nVocê erra o ataque!')
+                terminar_rodada = True
+
+            elif menu_personagem == 2:
+                if personagem_ficha["pocao_cura"] == 0:
+                    print('\nVocê não tem poções de cura!')
+                else:
+                    curar_personagem(personagem_ficha)
+                terminar_rodada = True
+
+            elif menu_personagem == 3:
+                return
+
+            else:
+                print('\nOpção inválida!')
+                continue
+
+            if rei_caveira_gelido_ficha["vida_atual"] <= 0:
+                limpa_tela()
+                print('=' * 30)
+                print('!VOCÊ VENCEU!'.center(30))
+                print(f'!Você ganhou {rei_caveira_gelido_ficha["recompensa_moeda"]} moedas!'.center(30))
+                print(f'!Você ganhou {rei_caveira_gelido_ficha["recompensa_xp"]} xp!'.center(30))
+                print('=' * 30)
+                personagem_ficha["moedas"] += rei_caveira_gelido_ficha["recompensa_moeda"]
+                personagem_ficha["xp"] += rei_caveira_gelido_ficha["recompensa_xp"]
+                tocar_som("Efeito Sonoro - Vencer Batalha.mp3", esperar=True)
+                return
+
+            if terminar_rodada:
+                break
