@@ -1,20 +1,18 @@
 import random 
 from personagem import personagem_ficha
 
-def goblin_ficha():
+def goblin_funcao():
     goblin_ficha = {
         "vida_max": 25,
         "vida_atual": 25,
         "ataque": 2,
         "defesa": 1,
         "esquiva": 8,
-        "dano": 10,
         "recompensa_moeda": 10,
         "recompensa_xp": 5
     }
 
     def rolagem_ataque_goblin(goblin_ficha):
-        import random
         numero_ataque = random.randint(1, 20)
         if numero_ataque == 20:
             print('\n=== CRÍTICO ===')
@@ -23,13 +21,13 @@ def goblin_ficha():
             resultado_goblin = numero_ataque + goblin_ficha["ataque"]
         return resultado_goblin
 
-    def calcular_dano_goblin(goblin_ficha, resultado_goblin):
+    def calcular_dano_goblin(resultado_goblin):
+        dano_goblin = random.randint(8, 14)
         if resultado_goblin == 100:
-            print(f'\nDano: {goblin_ficha["dano"] * 2}')
-            dano_goblin = goblin_ficha["dano"] * 2
+            print(f'\nDano: {dano_goblin * 2}')
+            dano_goblin *= 2
         else:
-            print(f'\nDano: {goblin_ficha["dano"]}')
-            dano_goblin = goblin_ficha["dano"]
+            print(f'\nDano: {dano_goblin}')
         return dano_goblin
 
     return goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin

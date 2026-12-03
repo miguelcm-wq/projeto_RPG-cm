@@ -1,11 +1,11 @@
 from util import limpa_tela
 from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem, verificar_nivel
-from oponentes import goblin_ficha as criar_goblin_ficha, rei_caveira_gélido
+from oponentes import goblin_funcao, rei_caveira_gélido
 from audio import tocar_som
 import random
 
 def batalha_goblin_nv1(personagem_ficha):
-    goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin = criar_goblin_ficha()
+    goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin = goblin_funcao()
     limpa_tela()
     pocoes_usadas = 0
     mostrar_personagem(personagem_ficha)
@@ -21,7 +21,7 @@ def batalha_goblin_nv1(personagem_ficha):
         resultado_goblin = rolagem_ataque_goblin(goblin_ficha)
         if (resultado_goblin >= personagem_ficha["esquiva"]):
             print('\nGoblin te acerta!')
-            dano_goblin = calcular_dano_goblin(goblin_ficha, resultado_goblin) - personagem_ficha["defesa"]
+            dano_goblin = calcular_dano_goblin(resultado_goblin) - personagem_ficha["defesa"]
             if (dano_goblin < 0):
                 dano_goblin = 0
             else:
@@ -56,7 +56,7 @@ def batalha_goblin_nv1(personagem_ficha):
                 limpa_tela()
                 while(True):
                     limpa_tela()
-                    print(f'Ataque: {personagem_ficha["dano"]} de dano')
+                    print(f'Ataque: Entre {personagem_ficha["dano_min"]} e {personagem_ficha["dano_max"]} de dano')
                     print('\nQuer mesmo fazer isso?')
                     print('[1] Sim')
                     print('[2] Não')

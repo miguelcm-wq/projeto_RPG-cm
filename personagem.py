@@ -24,12 +24,13 @@ def rolagem_ataque_personagem(personagem_ficha):
 
 
 def calcular_dano_personagem(personagem_ficha, resultado_personagem):
+    import random
+    dano_personagem = random.randint(personagem_ficha["dano_min"], personagem_ficha["dano_max"])
     if (resultado_personagem == 100):
-        print(f'\nDano: {personagem_ficha["dano"] * 2}')
-        dano_personagem = personagem_ficha["dano"] * 2
+        print(f'\nDano: {dano_personagem * 2}')
+        dano_personagem *= 2
     else:
-        print(f'\nDano: {personagem_ficha["dano"]}')
-        dano_personagem = personagem_ficha["dano"]
+        print(f'\nDano: {dano_personagem}')
     return dano_personagem
 
 
@@ -45,7 +46,7 @@ def curar_personagem(personagem_ficha):
 
 
 def verificar_nivel(personagem_ficha):
-    xp_necessario = personagem_ficha["nivel"] * 5
+    xp_necessario = personagem_ficha["nivel"] * 50
     while(True):
         if (personagem_ficha["xp"] >= xp_necessario):
             personagem_ficha["xp"] -= xp_necessario

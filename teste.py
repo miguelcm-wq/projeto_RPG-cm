@@ -2,7 +2,7 @@
 from batalha import batalha_goblin_nv1
 from personagem import personagem_ficha, mostrar_personagem
 from guerreiro import guerreiro_ficha
-from oponentes import goblin_ficha as criar_goblin_ficha, rei_caveira_gélido
+from oponentes import goblin_funcao, rei_caveira_gélido
 
 personagem_ficha = guerreiro_ficha
 
