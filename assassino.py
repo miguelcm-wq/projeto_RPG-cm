@@ -4,6 +4,11 @@ assassino_ficha = {
 "ataque": 5,
 "defesa": 3,
 "esquiva": 12,
+"dano": 15,
+"pocao_cura": 0,
+"moedas": 0,
+"xp": 0,
+"nivel": 1
 }
 
 def mostrar_assassino(assassino_ficha):

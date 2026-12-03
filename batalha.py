@@ -1,6 +1,6 @@
 from util import limpa_tela
-from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem
-from oponentes import goblin_ficha as criar_goblin_ficha, rei_caveira_gélido_ficha 
+from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem, verificar_nivel
+from oponentes import goblin_ficha as criar_goblin_ficha, rei_caveira_gélido
 from audio import tocar_som
 import random
 
@@ -50,17 +50,18 @@ def batalha_goblin_nv1(personagem_ficha):
             print('[1] Atacar')
             print('[2] Curar')
             print('[3] Sair')
-            menu_personagem = int(input('Digite: '))
+            menu_personagem = input('Digite: ')
 
-            if (menu_personagem == 1):
+            if (menu_personagem == '1'):
                 limpa_tela()
                 while(True):
+                    limpa_tela()
                     print(f'Ataque: {personagem_ficha["dano"]} de dano')
                     print('\nQuer mesmo fazer isso?')
                     print('[1] Sim')
                     print('[2] Não')
-                    certeza_atacar_personagem = int(input('Digite: '))
-                    if (certeza_atacar_personagem == 1):
+                    certeza_atacar_personagem = input('Digite: ')
+                    if (certeza_atacar_personagem == '1'):
                         resultado_personagem = rolagem_ataque_personagem(personagem_ficha)
                         if (resultado_personagem >= goblin_ficha["esquiva"]):
                             print(f'\n{personagem_ficha["nome"]} acerta o ataque!')
@@ -78,35 +79,36 @@ def batalha_goblin_nv1(personagem_ficha):
                             input('\nPRÓXIMA RODADA?')
                             terminar_rodada = True
                             break
-                    elif (certeza_atacar_personagem == 2):
+                    elif (certeza_atacar_personagem == '2'):
                         break
                     else:
                         print('\nAlgo deu errado!')
                         print('Tente novamente')
 
-            elif (menu_personagem == 2):
+            elif (menu_personagem == '2'):
                 if (personagem_ficha["pocao_cura"] == 0):
                     print('\nVocê não tem poções de cura!')
                     input('\nVOLTAR?')
                 else:
                     while(True):
+                        limpa_tela()
                         print('\nQuer mesmo fazer isso?')
                         print('[1] Sim')
                         print('[2] Não')
-                        certeza_curar_personagem = int(input('Digite: '))
-                        if (certeza_curar_personagem == 1):
+                        certeza_curar_personagem = input('Digite: ')
+                        if (certeza_curar_personagem == '1'):
                             curar_personagem(personagem_ficha)
                             pocoes_usadas += 1
                             input('\nPRÓXIMA RODADA?')
                             terminar_rodada = True
                             break
-                        elif (certeza_curar_personagem == 2):
+                        elif (certeza_curar_personagem == '2'):
                             break
                         else:
                             print('\nAlgo deu errado!')
                             print('Tente novamente')
 
-            elif(menu_personagem == 3):
+            elif(menu_personagem == '3'):
                 terminar_combate = True
                 break
 
@@ -126,6 +128,8 @@ def batalha_goblin_nv1(personagem_ficha):
                 personagem_ficha["xp"] += goblin_ficha["recompensa_xp"]
                 tocar_som("Efeito Sonoro - Vencer Batalha.mp3", esperar=True)
                 input('\nCONTINUAR?')
+                limpa_tela()
+                verificar_nivel(personagem_ficha)
             else:
                 pass
 

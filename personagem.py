@@ -42,3 +42,45 @@ def curar_personagem(personagem_ficha):
     else:
         pass
     print(f'\nSua vida: {personagem_ficha["vida_atual"]}')
+
+
+def verificar_nivel(personagem_ficha):
+    xp_necessario = personagem_ficha["nivel"] * 5
+    while(True):
+        if (personagem_ficha["xp"] >= xp_necessario):
+            personagem_ficha["xp"] -= xp_necessario
+            personagem_ficha["nivel"] += 1
+            print('=' * 30)
+            print('!SUBIU DE NÍVEL!'.center(30))
+            print(f'Novo nível: {personagem_ficha["nivel"]}'.center(30))
+            print('=' * 30)
+            upar_nivel(personagem_ficha)
+            input('\nCONTINUAR?')
+        else:
+            break
+
+
+def upar_nivel(personagem_ficha):
+    import random
+    combinacao = random.randint(1, 6)
+    if (combinacao == 1):
+        personagem_ficha["esquiva"] += 2
+        personagem_ficha["vida_max"] += 10
+    elif (combinacao == 2):
+        personagem_ficha["esquiva"] += 3
+        personagem_ficha["vida_max"] += 8
+    elif (combinacao == 3):
+        personagem_ficha["esquiva"] += 4
+        personagem_ficha["vida_max"] += 5
+    elif (combinacao == 4):
+        personagem_ficha["esquiva"] += 2
+        personagem_ficha["vida_atual"] += 4
+        personagem_ficha["vida_max"] += 8
+    elif (combinacao == 5):
+        personagem_ficha["esquiva"] += 3
+        personagem_ficha["vida_atual"] += 6
+        personagem_ficha["vida_max"] += 5
+    elif (combinacao == 6):
+        personagem_ficha["esquiva"] += 4
+        personagem_ficha["vida_atual"] += 4
+        personagem_ficha["vida_max"] += 6

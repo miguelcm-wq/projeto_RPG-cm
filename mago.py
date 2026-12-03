@@ -4,6 +4,11 @@ mago_ficha = {
 "ataque": 7,
 "defesa": 0,
 "esquiva": 14,
+"dano": 15,
+"pocao_cura": 0,
+"moedas": 0,
+"xp": 0,
+"nivel": 1
 }
 
 def mostrar_mago(mago_ficha):
