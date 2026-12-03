@@ -3,11 +3,11 @@ from personagem import personagem_ficha
 
 def goblin_funcao():
     goblin_ficha = {
-        "vida_max": 25,
-        "vida_atual": 25,
-        "ataque": 2,
+        "vida_max": 10,
+        "vida_atual": 10,
+        "ataque": 1,
         "defesa": 1,
-        "esquiva": 8,
+        "esquiva": 5,
         "recompensa_moeda": 10,
         "recompensa_xp": 5
     }
@@ -22,7 +22,7 @@ def goblin_funcao():
         return resultado_goblin
 
     def calcular_dano_goblin(resultado_goblin):
-        dano_goblin = random.randint(8, 14)
+        dano_goblin = random.randint(6, 7)
         if resultado_goblin == 100:
             print(f'\nDano: {dano_goblin * 2}')
             dano_goblin *= 2
@@ -31,6 +31,39 @@ def goblin_funcao():
         return dano_goblin
 
     return goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin
+
+
+def goblin_medio_funcao():
+    goblin_medio_ficha = {
+        "vida_max": 25,
+        "vida_atual": 25,
+        "ataque": 3,
+        "defesa": 2,
+        "esquiva": 8,
+        "recompensa_moeda": 15,
+        "recompensa_xp": 10
+    }
+
+    def rolagem_ataque_goblin_medio(goblin_medio_ficha):
+        numero_ataque = random.randint(1, 20)
+        if numero_ataque == 20:
+            print('\n=== CRÍTICO ===')
+            resultado_goblin_medio = 100
+        else:
+            resultado_goblin_medio = numero_ataque + goblin_medio_ficha["ataque"]
+        return resultado_goblin_medio
+
+    def calcular_dano_goblin_medio(resultado_goblin_medio):
+        dano_goblin_medio = random.randint(8, 14)
+        if resultado_goblin_medio == 100:
+            print(f'\nDano: {dano_goblin_medio * 2}')
+            dano_goblin_medio *= 2
+        else:
+            print(f'\nDano: {dano_goblin_medio}')
+        return dano_goblin_medio
+
+    return goblin_medio_ficha, rolagem_ataque_goblin_medio, calcular_dano_goblin_medio
+
 
 def rei_caveira_gélido():
     rei_caveira_gélido_ficha = {
