@@ -1,9 +1,9 @@
 from util import limpa_tela
 from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem, verificar_nivel
 from oponentes import goblin_funcao, goblin_medio_funcao, guarda_goblin_funcao, rei_caveira_gélido
-from nv_batalha import venceu_nv_goblin
 from audio import tocar_som
 import random
+
 
 def batalha_goblin_nv1(personagem_ficha):
     goblin_ficha, rolagem_ataque_goblin, calcular_dano_goblin = goblin_funcao()
@@ -120,7 +120,6 @@ def batalha_goblin_nv1(personagem_ficha):
             if (goblin_ficha["vida_atual"] <= 0):
                 terminar_combate = True
                 limpa_tela()
-                venceu_nv_goblin = 1
                 print('=' * 30)
                 print('!VOCÊ VENCEU!'.center(30))
                 print(f'!Você ganhou {goblin_ficha["recompensa_moeda"]} moedas!'.center(30))
@@ -132,6 +131,7 @@ def batalha_goblin_nv1(personagem_ficha):
                 input('\nCONTINUAR?')
                 limpa_tela()
                 verificar_nivel(personagem_ficha)
+                return 1
             else:
                 pass
 
@@ -261,7 +261,6 @@ def batalha_goblin_nv2(personagem_ficha):
             if (goblin_medio_ficha["vida_atual"] <= 0):
                 terminar_combate = True
                 limpa_tela()
-                venceu_nv_goblin = 2
                 print('=' * 30)
                 print('!VOCÊ VENCEU!'.center(30))
                 print(f'!Você ganhou {goblin_medio_ficha["recompensa_moeda"]} moedas!'.center(30))
@@ -273,6 +272,7 @@ def batalha_goblin_nv2(personagem_ficha):
                 input('\nCONTINUAR?')
                 limpa_tela()
                 verificar_nivel(personagem_ficha)
+                return 2
             else:
                 pass
 
@@ -402,7 +402,6 @@ def batalha_goblin_nv3(personagem_ficha):
             if (guarda_goblin_ficha["vida_atual"] <= 0):
                 terminar_combate = True
                 limpa_tela()
-                venceu_nv_goblin = 3
                 print('=' * 30)
                 print('!VOCÊ VENCEU!'.center(30))
                 print(f'!Você ganhou {guarda_goblin_ficha["recompensa_moeda"]} moedas!'.center(30))
@@ -414,6 +413,7 @@ def batalha_goblin_nv3(personagem_ficha):
                 input('\nCONTINUAR?')
                 limpa_tela()
                 verificar_nivel(personagem_ficha)
+                return 3
             else:
                 pass
 

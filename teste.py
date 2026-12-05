@@ -5,7 +5,7 @@ from oponentes import goblin_funcao, rei_caveira_gélido
 
 personagem_ficha = guerreiro_ficha
 
-batalha_caverna_goblin()
+batalha_caverna_goblin(personagem_ficha)
 
 
 
