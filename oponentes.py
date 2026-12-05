@@ -97,6 +97,38 @@ def guarda_goblin_funcao():
     return goblin_medio_ficha, rolagem_ataque_guarda_goblin, calcular_dano_guarda_goblin
 
 
+def rei_goblin_funcao():
+    rei_goblin_ficha = {
+        "vida_max": 50,
+        "vida_atual": 50,
+        "ataque": 6,
+        "defesa": 5,
+        "esquiva": 12,
+        "recompensa_moeda": 35,
+        "recompensa_xp": 25
+    }
+
+    def rolagem_ataque_rei_goblin(rei_goblin_ficha):
+        numero_ataque = random.randint(1, 20)
+        if numero_ataque == 20:
+            print('\n=== CRÍTICO ===')
+            resultado_rei_goblin = 100
+        else:
+            resultado_rei_goblin = numero_ataque + rei_goblin_ficha["ataque"]
+        return resultado_rei_goblin
+
+    def calcular_dano_rei_goblin(resultado_rei_goblin):
+        dano_rei_goblin = random.randint(12, 20)
+        if resultado_rei_goblin == 100:
+            print(f'\nDano: {dano_rei_goblin * 2}')
+            dano_rei_goblin *= 2
+        else:
+            print(f'\nDano: {dano_rei_goblin}')
+        return dano_rei_goblin
+
+    return rei_goblin_ficha, rolagem_ataque_rei_goblin, calcular_dano_rei_goblin
+
+
 def rei_caveira_gélido():
     rei_caveira_gélido_ficha = {
             "vida_max": 666,

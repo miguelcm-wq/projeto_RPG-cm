@@ -1,6 +1,6 @@
 from util import limpa_tela
 from personagem import personagem_ficha, mostrar_personagem, rolagem_ataque_personagem, calcular_dano_personagem, curar_personagem, verificar_nivel
-from oponentes import goblin_funcao, goblin_medio_funcao, guarda_goblin_funcao, rei_caveira_gélido
+from oponentes import goblin_funcao, goblin_medio_funcao, guarda_goblin_funcao, rei_goblin_funcao,rei_caveira_gélido
 from audio import tocar_som
 import random
 
@@ -414,6 +414,147 @@ def batalha_goblin_nv3(personagem_ficha):
                 limpa_tela()
                 verificar_nivel(personagem_ficha)
                 return 3
+            else:
+                pass
+
+            if (terminar_rodada == True):
+                break
+            else:
+                pass
+
+        if (terminar_combate == True):
+            break
+        else:
+            pass
+
+
+def batalha_goblin_nv4(personagem_ficha):
+    rei_goblin_ficha, rolagem_ataque_rei_goblin, calcular_dano_rei_goblin = rei_goblin_funcao()
+    limpa_tela()
+    pocoes_usadas = 0
+    mostrar_personagem(personagem_ficha)
+    print('=== VS ===')
+    print('Rei Goblin'.center(10))
+    print(f'Vida: {rei_goblin_ficha["vida_atual"]}'.center(10))
+    input('\nCOMEÇAR BATALHA?')
+    while(True):
+        terminar_combate = False
+        limpa_tela()
+        print('Rei Goblin ataca:')
+        print(f'Vida: {rei_goblin_ficha["vida_atual"]}')
+        resultado_rei_goblin = rolagem_ataque_rei_goblin(rei_goblin_ficha)
+        if (resultado_rei_goblin >= personagem_ficha["esquiva"]):
+            print('\nRei Goblin te acerta!')
+            dano_rei_goblin = calcular_dano_rei_goblin(resultado_rei_goblin) - personagem_ficha["defesa"]
+            if (dano_rei_goblin < 0):
+                dano_rei_goblin = 0
+            else:
+                pass
+            personagem_ficha["vida_atual"] -= dano_rei_goblin
+        else:
+            print('\nRei Goblin erra!')
+
+        if (personagem_ficha["vida_atual"] <= 0):
+            print('\nVocê morreu!')
+            personagem_ficha["vida_atual"] = personagem_ficha["vida_max"]
+            rei_goblin_ficha["vida_atual"] = rei_goblin_ficha["vida_max"]
+            pocoes_usadas += personagem_ficha["pocao_cura"]
+            pocoes_usadas = 0
+            input('\nRECOMEÇAR BATALHA?')
+        else:
+            print(f'\nSua vida: {personagem_ficha["vida_atual"]} / {personagem_ficha["vida_max"]}')
+            input('\nCONTINUAR?')
+
+        while(True):
+            limpa_tela()
+            terminar_rodada = False
+            print(f'{personagem_ficha["nome"]} ataca:')
+            mostrar_personagem(personagem_ficha)
+            print('\n=== ESCOLHA AÇÃO ===')
+            print('[1] Atacar')
+            print('[2] Curar')
+            print('[3] Sair')
+            menu_personagem = input('Digite: ')
+
+            if (menu_personagem == '1'):
+                limpa_tela()
+                while(True):
+                    limpa_tela()
+                    print(f'Ataque: Entre {personagem_ficha["dano_min"]} e {personagem_ficha["dano_max"]} de dano')
+                    print('\nQuer mesmo fazer isso?')
+                    print('[1] Sim')
+                    print('[2] Não')
+                    certeza_atacar_personagem = input('Digite: ')
+                    if (certeza_atacar_personagem == '1'):
+                        resultado_personagem = rolagem_ataque_personagem(personagem_ficha)
+                        if (resultado_personagem >= rei_goblin_ficha["esquiva"]):
+                            print(f'\n{personagem_ficha["nome"]} acerta o ataque!')
+                            dano_personagem = calcular_dano_personagem(personagem_ficha, resultado_personagem) - rei_goblin_ficha["defesa"]
+                            if (dano_personagem < 0):
+                                dano_personagem = 0
+                            else:
+                                pass
+                            rei_goblin_ficha["vida_atual"] -= dano_personagem
+                            input('\nPRÓXIMA RODADA?')
+                            terminar_rodada = True
+                            break
+                        else:
+                            print(f'\n{personagem_ficha["nome"]} errou o ataque!')
+                            input('\nPRÓXIMA RODADA?')
+                            terminar_rodada = True
+                            break
+                    elif (certeza_atacar_personagem == '2'):
+                        break
+                    else:
+                        print('\nAlgo deu errado!')
+                        print('Tente novamente')
+
+            elif (menu_personagem == '2'):
+                if (personagem_ficha["pocao_cura"] == 0):
+                    print('\nVocê não tem poções de cura!')
+                    input('\nVOLTAR?')
+                else:
+                    while(True):
+                        limpa_tela()
+                        print('\nQuer mesmo fazer isso?')
+                        print('[1] Sim')
+                        print('[2] Não')
+                        certeza_curar_personagem = input('Digite: ')
+                        if (certeza_curar_personagem == '1'):
+                            curar_personagem(personagem_ficha)
+                            pocoes_usadas += 1
+                            input('\nPRÓXIMA RODADA?')
+                            terminar_rodada = True
+                            break
+                        elif (certeza_curar_personagem == '2'):
+                            break
+                        else:
+                            print('\nAlgo deu errado!')
+                            print('Tente novamente')
+
+            elif(menu_personagem == '3'):
+                terminar_combate = True
+                break
+
+            else:
+                print('\nAlgo deu errado!')
+                print('Tente novamente') 
+
+            if (rei_goblin_ficha["vida_atual"] <= 0):
+                terminar_combate = True
+                limpa_tela()
+                print('=' * 30)
+                print('!VOCÊ VENCEU!'.center(30))
+                print(f'!Você ganhou {rei_goblin_ficha["recompensa_moeda"]} moedas!'.center(30))
+                print(f'!Você ganhou {rei_goblin_ficha["recompensa_xp"]} xp!'.center(30))
+                print('=' * 30)
+                personagem_ficha["moedas"] += rei_goblin_ficha["recompensa_moeda"]
+                personagem_ficha["xp"] += rei_goblin_ficha["recompensa_xp"]
+                tocar_som("Efeito Sonoro - Vencer Batalha.mp3", esperar=True)
+                input('\nCONTINUAR?')
+                limpa_tela()
+                verificar_nivel(personagem_ficha)
+                return 4
             else:
                 pass
 
