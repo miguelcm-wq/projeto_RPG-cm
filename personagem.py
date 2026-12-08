@@ -1,4 +1,5 @@
-personagem_ficha = {}
+import random
+
 
 def mostrar_personagem(personagem_ficha):
     print('=' * 30)
@@ -12,7 +13,6 @@ def mostrar_personagem(personagem_ficha):
 
 def rolagem_ataque_personagem(personagem_ficha):
     input('\nRolar ataque?')
-    import random
     numero_ataque = random.randint(1, 20)
     if(numero_ataque == 20):
         print('\n=== CRÍTICO ===')
@@ -35,10 +35,9 @@ def calcular_dano_personagem(personagem_ficha, resultado_personagem):
 
 def curar_personagem(personagem_ficha):
     personagem_ficha["pocao_cura"] -= 1
-    personagem_ficha["vida_atual"] += 30
-    if (personagem_ficha["vida_atual"] >= personagem_ficha["vida_max"]):
-        personagem_ficha["vida_max"] = personagem_ficha["vida_atual"]
-        print(f'\nSua vida: {personagem_ficha["vida_atual"]}')
-    else:
-        pass
-    print(f'\nSua vida: {personagem_ficha["vida_atual"]}')
+    recuperacao = random.randint(4, 25)
+    personagem_ficha["vida_atual"] += recuperacao
+    if personagem_ficha["vida_atual"] > personagem_ficha["vida_max"]:
+        personagem_ficha["vida_atual"] = personagem_ficha["vida_max"]
+    print(f'\nVocê recuperou {recuperacao} de vida.')
+    print(f'Sua vida: {personagem_ficha["vida_atual"]}')

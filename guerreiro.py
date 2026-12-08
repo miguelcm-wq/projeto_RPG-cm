@@ -1,3 +1,6 @@
+import random
+
+
 guerreiro_ficha = {
 "nome": 'Guerreiro',
 "vida_max": 100,
@@ -24,7 +27,6 @@ def mostrar_guerreiro(guerreiro_ficha):
 
 def rolagem_ataque_guerreiro(guerreiro_ficha):
     input('\nRolar ataque?')
-    import random
     numero_ataque = random.randint(1, 20)
     if(numero_ataque == 20):
         print('\n=== CRÍTICO ===')
@@ -46,9 +48,9 @@ def calcular_dano_guerreiro(guerreiro_ficha, resultado_guerreiro):
 
 def curar_guerreiro(guerreiro_ficha):
     guerreiro_ficha["pocao_cura"] -= 1
-    guerreiro_ficha["vida_atual"] += 30
-    if (guerreiro_ficha["vida_atual"] >= guerreiro_ficha["vida_max"]):
-        guerreiro_ficha["vida_max"] = guerreiro_ficha["vida_atual"]
-    else:
-        pass
-    print(f'\nSua vida: {guerreiro_ficha["vida_atual"]}')
+    recuperacao = random.randint(4, 25)
+    guerreiro_ficha["vida_atual"] += recuperacao
+    if guerreiro_ficha["vida_atual"] > guerreiro_ficha["vida_max"]:
+        guerreiro_ficha["vida_atual"] = guerreiro_ficha["vida_max"]
+    print(f'\nVocê recuperou {recuperacao} de vida.')
+    print(f'Sua vida: {guerreiro_ficha["vida_atual"]}')

@@ -1,8 +1,8 @@
 mago_ficha = {
-"vida_max": 40,
-"vida_atual": 40,
+"vida_max": 50,
+"vida_atual": 50,
 "ataque": 7,
-"defesa": 0,
+"defesa": 2,
 "esquiva": 14,
 }
 

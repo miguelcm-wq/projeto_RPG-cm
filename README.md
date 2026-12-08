@@ -1,5 +1,8 @@
 # projeto_RPG-cm
-Um projeto para eu treinar programação.
+
+Um projeto para treinar programação.
+
+Para iniciar o jogo, execute `python main.py` no terminal, dentro da pasta do projeto.
 
 Guerreiro
 vida: 100/100
@@ -20,7 +23,7 @@ defesa: 3
 esquiva: 12
 
 Mago
-vida: 40/40
+vida: 50/50
 ataque: 7
-defesa: 0
+defesa: 2
 esquiva: 14
